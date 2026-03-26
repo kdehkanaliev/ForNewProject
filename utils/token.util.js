@@ -1,6 +1,8 @@
 import jwt from "jsonwebtoken";
 
 let generatorAccess = async (user) => {
+  console.log(user);
+
   let token = await jwt.sign(
     { ...user, expiresIn: "15m" },
     process.env.SECRET_KEY,

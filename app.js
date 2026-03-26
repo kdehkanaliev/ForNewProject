@@ -7,10 +7,12 @@ import router from "./routes/user.route.js";
 import productRouter from "./routes/product.route.js";
 import orderRouter from "./routes/orders.route.js";
 import healthRouter from "./routes/healthcheck.route.js";
+import cookieParser from "cookie-parser";
 
 let app = express();
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.use("/api/v1/users", router);
 app.use("/api/v1", productRouter);

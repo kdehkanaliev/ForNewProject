@@ -6,10 +6,17 @@ import {
 } from "../controllers/users.controller.js";
 
 import err from "../middlewares/err.middleware.js";
+import authMiddleware from "../middlewares/auth.middleware.js";
+import roleChecker from "../middlewares/role.middleware.js";
 
 let userRouter = new Router();
 
-userRouter.get("/getUsers", getAllUsers);
+userRouter.get(
+  "/getUsers",
+  authMiddleware,
+  roleChecker(["admin"]),
+  getAllUsers,
+);
 userRouter.post("/register", registerUser);
 userRouter.get("/login", login);
 

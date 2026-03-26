@@ -29,18 +29,21 @@ let registerUser = async (req, res, next) => {
 let login = async (req, res, next) => {
   try {
     let { email, password } = req.body;
+    console.log(req.body);
+
     let user = await pool.query("select * from users where email=$1", [email]);
 
     if (user.rows.length === 0) throw new Error("User topilmadi");
     let check = await bcrypt.compare(password, user.rows[0].password);
-    console.log(check);
     if (!check) throw new Error("Password Wrong");
 
+    // console.log(user.rows);
     let accesToken = await generatorAccess({
-      id: user.rows.id,
-      email: user.rows.email,
+      id: user.rows[0].id,
+      email: user.rows[0].email,
+      role: user.rows[0].role,
     });
-    let refreshToken = await generatorRefresh({ id: user.rows.id });
+    let refreshToken = await generatorRefresh({ id: user.rows[0].id });
 
     res.cookie("refresh_token", refreshToken, {
       maxAge: 24 * 60 * 60 * 1000,
@@ -49,7 +52,7 @@ let login = async (req, res, next) => {
     });
 
     res.cookie("access_token", accesToken, {
-      maxAge: 24 * 60 * 60 * 1000,
+      maxAge: 15 * 60 * 1000,
       httpOnly: true,
       secure: false,
     });
